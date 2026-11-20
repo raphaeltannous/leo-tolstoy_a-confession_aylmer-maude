@@ -1,0 +1,74 @@
+\documentclass[10pt]{article}
+
+\usepackage[
+    a5paper,
+    top=18mm,
+    bottom=18mm,
+    left=18mm,
+    right=13mm,
+    bindingoffset=5mm
+]{geometry}
+
+\usepackage[pdfusetitle]{hyperref}
+\usepackage{microtype}
+\usepackage{fontspec}
+\setmainfont[
+  Path = ./fonts/,
+  UprightFont = GentiumBookPlus-Regular,
+  ItalicFont = GentiumBookPlus-Italic,
+  BoldFont = GentiumBookPlus-Bold,
+  BoldItalicFont = GentiumBookPlus-BoldItalic,
+  Extension = .ttf
+]{Gentium Book Plus}
+
+\newcommand{\mytitle}{A Confession}
+\newcommand{\myauthor}{Leo Tolstoy}
+
+\title{\mytitle}
+\author{\myauthor}
+\date{}
+
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+
+\setcounter{secnumdepth}{-1}
+
+\begin{document}
+    \begin{titlepage}
+        \centering
+        \vfill
+        {\Huge\bfseries \mytitle\par}
+        \vspace{0.5cm}
+        {\hrule\par}
+        \vspace{0.5cm}
+        {\large \myauthor\par}
+        \vfill
+    \end{titlepage}
+    {\parskip=0pt\tableofcontents}
+    \thispagestyle{empty}
+    \newpage
+    \pagenumbering{arabic}
+
+    \include{i}
+    \include{ii}
+    \include{iii}
+    \include{iv}
+    \include{v}
+    \include{vi}
+    \include{vii}
+    \include{viii}
+    \include{ix}
+    \include{x}
+    \include{xi}
+    \include{xii}
+    \include{xiii}
+    \include{xiv}
+    \include{xv}
+    \include{xvi}
+    \include{afterword}
+\end{document}
