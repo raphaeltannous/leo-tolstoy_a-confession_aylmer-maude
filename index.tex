@@ -1,16 +1,14 @@
-\documentclass[10pt]{article}
-
-\usepackage[
+\documentclass[
     a5paper,
-    top=18mm,
-    bottom=18mm,
-    left=18mm,
-    right=13mm,
-    bindingoffset=5mm
-]{geometry}
+    10pt,
+    twoside,
+    openany,
+]{memoir}
 
-\usepackage[pdfusetitle]{hyperref}
-\usepackage{microtype}
+\setlrmarginsandblock{24mm}{14mm}{*}
+\setulmarginsandblock{16mm}{18mm}{*}
+\checkandfixthelayout
+
 \usepackage{fontspec}
 \setmainfont[
   Path = ./fonts/,
@@ -21,6 +19,20 @@
   Extension = .ttf
 ]{Gentium Book Plus}
 
+\usepackage{microtype}
+\usepackage[pdfusetitle]{hyperref}
+\hypersetup{hidelinks}
+
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\brokenpenalty=10000
+
+\setsecnumdepth{none}
+\maxtocdepth{chapter}
+
 \newcommand{\mytitle}{A Confession}
 \newcommand{\myauthor}{Leo Tolstoy}
 
@@ -28,18 +40,9 @@
 \author{\myauthor}
 \date{}
 
-\hypersetup{hidelinks}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{7pt}
-\setlength{\emergencystretch}{3em}
-\widowpenalty=10000
-\clubpenalty=10000
-\brokenpenalty=10000
-
-\setcounter{secnumdepth}{-1}
-
 \begin{document}
-    \begin{titlepage}
+    \frontmatter
+    \begin{titlingpage}
         \centering
         \vfill
         {\Huge\bfseries \mytitle\par}
@@ -48,11 +51,16 @@
         \vspace{0.5cm}
         {\large \myauthor\par}
         \vfill
-    \end{titlepage}
-    {\parskip=0pt\tableofcontents}
-    \thispagestyle{empty}
-    \newpage
-    \pagenumbering{arabic}
+    \end{titlingpage}
+
+    \pagestyle{empty}
+    \aliaspagestyle{chapter}{empty}
+    \tableofcontents*
+    \cleardoublepage
+
+    \mainmatter
+    \aliaspagestyle{chapter}{plain}
+    \pagestyle{plain}
 
     \include{i}
     \include{ii}
